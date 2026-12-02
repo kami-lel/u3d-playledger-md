@@ -8,6 +8,7 @@ namespace Playledger {
     /// <example>
     /// <code>
     /// ReportSpec spec = new ReportSpec("My Game Analytics");
+    /// spec.Summary.CountPie("Death Causes", "deathCause");
     /// spec.Run.Fact("Mode", "mode")
     ///     .Fact("Death Height", "deathHeight", Format.Signed1,
     ///         When.Equals("status", "Lost"));
@@ -21,6 +22,13 @@ namespace Playledger {
         public string Title {
             get;
         }
+
+        /// <summary>
+        /// what the report sums up across runs
+        /// </summary>
+        public SummarySpec Summary {
+            get;
+        } = new SummarySpec();
 
         /// <summary>
         /// what the report shows for every run

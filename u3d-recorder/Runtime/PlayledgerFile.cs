@@ -79,11 +79,11 @@ namespace Playledger {
                 );
             } catch (Exception e) {
                 Debug.LogWarning(
-                    "Playledger:	fail to download session: " + e);
+                    "Playledger:\tfail to download session: " + e);
                 return false;
             }
             if (Debug.isDebugBuild) {
-                Debug.Log("Playledger:	download started " + name);
+                Debug.Log("Playledger:\tdownload started " + name);
             }
             return true;
 #else

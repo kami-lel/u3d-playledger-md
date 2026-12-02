@@ -6,7 +6,7 @@ the report; a skipped block returns no piece
 """
 
 from playledger.formats import format_value, is_met
-from playledger.mermaid import build_block, quote
+from playledger.mermaid import build_block, build_pie, quote
 from playledger.session import PlayledgerError
 
 
@@ -111,8 +111,66 @@ def _read_bound(bound, fields):
     return format_value(bound)
 
 
+def _render_pie(block, run):
+    fields = run.get("fields", {})
+    slices = []
+    for item in block["slices"]:
+        if item["field"] not in fields:
+            continue
+
+        value = fields[item["field"]]
+        if isinstance(value, str):
+            raise PlayledgerError(
+                'pie slice needs a number in field "{}"'.format(item["field"])
+            )
+        if value > 0:
+            slices.append((item["label"], format_value(value)))
+
+    return [build_pie(block["title"], slices)] if slices else []
+
+
+def _render_events(block, run):
+    rows = run.get("events", {}).get(block["event"], [])
+    columns = block.get("columns", [])
+    heading = "#### {}: {}".format(block["title"], len(rows))
+    if not rows:
+        return [heading]
+
+    names = ["#", "Time"] + columns
+    table = [_build_table_row(names), "|---" * len(names) + "|"]
+    for number, row in enumerate(rows, 1):
+        # row is elapsed seconds, then 1 value per column
+        if len(row) <= len(columns):
+            raise PlayledgerError(
+                'event "{}" has a row short of its columns'.format(
+                    block["event"]
+                )
+            )
+        cells = [str(number), _format_elapsed(row[0])]
+        cells.extend(
+            format_value(value, "fixed1")
+            for value in row[1 : len(columns) + 1]
+        )
+        table.append(_build_table_row(cells))
+
+    return [heading, "\n".join(table)]
+
+
+def _build_table_row(cells):
+    return "| {} |".format(" | ".join(cells))
+
+
+def _format_elapsed(seconds):
+    # whole seconds rounded down, hours wrap at a day
+    minutes, second = divmod(int(seconds), 60)
+    hours, minute = divmod(minutes, 60)
+    return "+{:02}:{:02}:{:02}".format(hours % 24, minute, second)
+
+
 _RUN_RENDERERS = {
     "heading": _render_heading,
     "facts": _render_facts,
     "line": _render_line,
+    "pie": _render_pie,
+    "events": _render_events,
 }

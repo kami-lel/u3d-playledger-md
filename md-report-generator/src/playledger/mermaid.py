@@ -14,3 +14,13 @@ def build_block(kind, *lines):
     """
     body = "".join("    {}\n".format(line) for line in lines)
     return "```mermaid\n{}\n{}```".format(kind, body)
+
+
+def build_pie(title, slices):
+    """
+    :param title: title of the chart
+    :param slices: (label, formatted value) pairs in print order
+    :return: pie chart showing each value
+    """
+    lines = ["{} : {}".format(quote(label), value) for label, value in slices]
+    return build_block("pie showData", "title {}".format(title), *lines)

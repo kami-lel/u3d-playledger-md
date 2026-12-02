@@ -8,6 +8,7 @@ the report; a skipped block returns no piece
 from playledger.formats import format_value, is_met
 from playledger.mermaid import build_block, build_pie, quote
 from playledger.session import PlayledgerError
+from playledger.summary import render_summary
 
 
 def render_report(document):
@@ -24,6 +25,7 @@ def render_report(document):
     ]
     if session.get("subtitle"):
         pieces.append(session["subtitle"])
+    pieces.extend(render_summary(report, session["runs"]))
 
     for number, run in enumerate(session["runs"], 1):
         pieces.append("## Run {}".format(number))

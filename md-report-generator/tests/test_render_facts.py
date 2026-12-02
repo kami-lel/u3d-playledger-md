@@ -12,10 +12,7 @@ HEADER = "# Game Analytics: Session: 2025-01-02 15:12:33\n\n"
 def render_run(block, fields):
     """:return: markdown of one block over one run, past the run heading"""
     document = support.build_document(run=[block], runs=[{"fields": fields}])
-    text = render_report(document)
-    prefix = HEADER + "## Run 1\n\n"
-    assert text.startswith(prefix), text
-    return text[len(prefix):]
+    return render_report(document).split("## Run 1\n\n")[1]
 
 
 class FormatTest(unittest.TestCase):
@@ -67,7 +64,8 @@ class DocumentTest(unittest.TestCase):
     def test_runs_are_numbered(self):
         document = support.build_document(runs=[{}, {}])
         self.assertEqual(
-            render_report(document), HEADER + "## Run 1\n\n## Run 2\n\n"
+            render_report(document),
+            HEADER + "## Session Summary\n\n## Run 1\n\n## Run 2\n\n",
         )
 
 

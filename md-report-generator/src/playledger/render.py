@@ -6,6 +6,8 @@ the report; a skipped block returns no piece
 """
 
 from playledger.formats import format_value, is_met
+from playledger.mermaid import build_block, quote
+from playledger.session import PlayledgerError
 
 
 def render_report(document):
@@ -58,7 +60,59 @@ def _render_facts(block, run):
     return ["\n".join(lines)] if lines else []
 
 
+def _render_line(block, run):
+    series = run.get("series", {}).get(block["series"])
+    # a single sample draws no line
+    if series is None or len(series["rows"]) < 2:
+        return []
+
+    times = _read_column(series, block["x"])
+    values = _read_column(series, block["y"])
+
+    y_axis = "y-axis {}".format(quote(block["yLabel"]))
+    if "min" in block:
+        fields = run.get("fields", {})
+        y_axis += " {} --> {}".format(
+            _read_bound(block["min"], fields),
+            _read_bound(block["max"], fields),
+        )
+
+    return [
+        build_block(
+            "xychart-beta",
+            "title {}".format(quote(block["title"])),
+            "x-axis {} [{}]".format(quote(block["xLabel"]), times),
+            y_axis,
+            "line [{}]".format(values),
+        )
+    ]
+
+
+def _read_column(series, name):
+    if name not in series["columns"]:
+        raise PlayledgerError(
+            'series has no column "{}"'.format(name)
+        )
+    index = series["columns"].index(name)
+    return ", ".join(
+        format_value(row[index], "fixed1") for row in series["rows"]
+    )
+
+
+def _read_bound(bound, fields):
+    # a string names the run field holding the number
+    if isinstance(bound, str):
+        value = fields.get(bound)
+        if value is None or isinstance(value, str):
+            raise PlayledgerError(
+                'axis range needs a number in field "{}"'.format(bound)
+            )
+        bound = value
+    return format_value(bound)
+
+
 _RUN_RENDERERS = {
     "heading": _render_heading,
     "facts": _render_facts,
+    "line": _render_line,
 }

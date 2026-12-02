@@ -9,5 +9,8 @@ description = "render recorded play sessions (.json) into Markdown reports"
 requires-python = ">=3.8"
 dependencies = []
 
+[project.scripts]
+playledger = "playledger.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]

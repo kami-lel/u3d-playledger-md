@@ -1,6 +1,6 @@
 {
   "name": "com.kami-lel.playledger",
-  "version": "1.0.0",
+  "version": "1.0.1-alpha",
   "displayName": "Playledger",
   "description": "Records play sessions as JSON, to render into markdown.",
   "unity": "6000.0",

@@ -1,0 +1,87 @@
+{
+  "playledger": 1,
+  "report": {
+    "title": "Sample Game Analytics",
+    "summaryTitle": "Session Summary",
+    "summaryOnly": {"field": "status", "equals": "Lost"},
+    "summarySplit": {"field": "mode", "order": ["Easy", "Hard"]},
+    "summary": [
+      {"type": "countPie", "title": "Death Causes", "field": "deathCause",
+       "order": ["Fall", "Trap"]},
+      {"type": "runBars", "title": "Final Score vs Run", "yLabel": "Score",
+       "field": "score"}
+    ],
+    "run": [
+      {"type": "facts", "items": [
+        {"label": "Mode", "field": "mode"},
+        {"label": "Status", "field": "status",
+         "when": {"field": "status", "notEquals": "Lost"}},
+        {"label": "Death Height", "field": "deathHeight", "format": "signed1",
+         "when": {"field": "status", "equals": "Lost"}},
+        {"label": "Death Cause", "field": "deathCause",
+         "when": {"field": "status", "equals": "Lost"}}
+      ]},
+      {"type": "heading", "level": 4, "text": "Run Duration",
+       "field": "duration", "format": "fixed1", "suffix": " s"},
+      {"type": "line", "title": "Height vs Time", "series": "samples",
+       "x": "t", "y": "height", "xLabel": "Elapsed (s)",
+       "yLabel": "Height (u)", "min": 0, "max": "heightMax"},
+      {"type": "heading", "level": 4, "text": "Final Score",
+       "field": "score"},
+      {"type": "pie", "title": "Score Split", "slices": [
+        {"label": "Height", "field": "heightScore"},
+        {"label": "Coin", "field": "coinScore"}
+      ]},
+      {"type": "events", "event": "coin", "title": "Coin Count",
+       "columns": ["y"]},
+      {"type": "events", "event": "pause", "title": "Pause"}
+    ]
+  },
+  "session": {
+    "title": "2025-01-02 15:12:33",
+    "subtitle": "Sample Game v0.1",
+    "runs": [
+      {
+        "fields": {
+          "mode": "Easy", "status": "Lost", "deathHeight": 12.0,
+          "deathCause": "Fall", "duration": 1.5, "score": 150,
+          "heightScore": 120, "coinScore": 30, "heightMax": 13
+        },
+        "series": {
+          "samples": {
+            "columns": ["t", "height"],
+            "rows": [[0.0, 0.0], [0.5, 4.5], [1.0, 9.0], [1.5, 12.0]]
+          }
+        },
+        "events": {
+          "coin": [[0.4, 3.5], [1.1, 10.0]],
+          "pause": [[0.8, 7.0]]
+        }
+      },
+      {
+        "fields": {
+          "mode": "Hard", "status": "Lost", "deathHeight": -0.0,
+          "deathCause": "Trap", "duration": 0.4, "score": 0,
+          "heightScore": 0, "coinScore": 0, "heightMax": 1
+        },
+        "series": {
+          "samples": {"columns": ["t", "height"], "rows": [[0.0, 0.0]]}
+        },
+        "events": {}
+      },
+      {
+        "fields": {
+          "mode": "Easy", "status": "Won", "duration": 65.2, "score": 900,
+          "heightScore": 900, "coinScore": 0, "heightMax": 90
+        },
+        "series": {
+          "samples": {
+            "columns": ["t", "height"],
+            "rows": [[0.0, 0.0], [32.6, 45.5], [65.2, 89.5]]
+          }
+        },
+        "events": {"pause": [[61.9, 80.0]]}
+      }
+    ]
+  }
+}

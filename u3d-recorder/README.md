@@ -15,11 +15,11 @@ Unity 6 and no third-party library.
 2. choose **+ > Add package from disk**
 3. pick `u3d-recorder/package.json`
 
-**From a Git URL**, once the `v0.1.0` tag is published (needs Git installed and
-access to the repository): choose **+ > Add package from git URL** and enter
+**From a Git URL** (needs Git installed and access to the repository):
+choose **+ > Add package from git URL** and enter
 
 ```text
-https://github.com/kami-lel/u3d-playledger-md.git?path=/u3d-recorder#v0.1.0
+https://github.com/kami-lel/u3d-playledger-md.git?path=/u3d-recorder#v1.0.0
 ```
 
 ## Use

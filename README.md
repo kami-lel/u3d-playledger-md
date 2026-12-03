@@ -17,11 +17,11 @@ repository.
 In Unity, open **Window > Package Manager**, choose **+ > Add package from
 disk**, and pick `u3d-recorder/package.json`.
 
-Once the `v0.1.0` tag is published, the Git URL works too (needs Git and access
-to the repository), under **+ > Add package from git URL**:
+The Git URL of a release tag works too (needs Git and access to the
+repository), under **+ > Add package from git URL**:
 
 ```text
-https://github.com/kami-lel/u3d-playledger-md.git?path=/u3d-recorder#v0.1.0
+https://github.com/kami-lel/u3d-playledger-md.git?path=/u3d-recorder#v1.0.0
 ```
 
 ### 2. Install the Report Generator
@@ -32,10 +32,10 @@ From the root of the repository:
 python -m pip install ./md-report-generator
 ```
 
-Once the repository is published, it also installs without a clone:
+It also installs without a clone:
 
 ```bash
-python -m pip install "git+https://github.com/kami-lel/u3d-playledger-md.git#subdirectory=md-report-generator"
+python -m pip install "git+https://github.com/kami-lel/u3d-playledger-md.git@v1.0.0#subdirectory=md-report-generator"
 ```
 
 ### 3. Record a Session
@@ -81,6 +81,9 @@ If `playledger` is not found, run `python -m playledger` in its place.
 | [Package readme](u3d-recorder/README.md) | the Unity package |
 | [Session format](schema/session-format.md) | the JSON and its rendered markdown |
 | [Sample session](examples/u3d-playledger-md-session-2025-01-02_15_12_33.json) and [its report](examples/u3d-playledger-md-session-2025-01-02_15_12_33.md) | every block type |
+| [Changelog](CHANGELOG.md) | what each release holds |
+| [Agent rules](AGENTS.md) | conventions and the test command |
+| [Context](CONTEXT.md) | how the two sides split the work |
 
 ## Layout
 
